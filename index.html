@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwan ElReyasa | AI-Powered Local Copywriting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --deep:       #06030f;
+            --dark:       #0c0820;
+            --card:       #130b2e;
+            --gold:       #c9a435;
+            --gold-light: #e8c460;
+            --gold-dim:   rgba(201,164,53,0.12);
+            --teal:       #00d4aa;
+            --teal-dim:   rgba(0,212,170,0.1);
+            --purple:     #7b6ff0;
+            --text:       #ffffff;
+            --muted:      #9f98bc;
+            --border:     rgba(201,164,53,0.18);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ───── NAVIGATION ───── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all .3s ease;
+        }
+        nav.scrolled {
+            background: rgba(6,3,15,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            display: flex; align-items: center; gap: .75rem;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: var(--deep); font-weight: 900;
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem; color: var(--text); line-height: 1.1;
+        }
+        .logo-text span {
+            display: block; font-size: .6rem; color: var(--gold);
+            font-family: 'Inter', sans-serif; font-weight: 600;
+            letter-spacing: .2em; text-transform: uppercase;
+        }
+        .nav-links { display: flex; align-items: center; gap: 2.25rem; list-style: none; }
+        .nav-links a {
+            color: var(--muted); text-decoration: none;
+            font-size: .875rem; font-weight: 500; transition: color .3s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+            color: var(--deep) !important; padding: .55rem 1.4rem;
+            border-radius: 50px; font-weight: 700 !important;
+        }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; padding: .5rem; background: none; border: none;
+        }
+        .hamburger span {
+            display: block; width: 24px; height: 2px;
+            background: var(--text); border-radius: 2px; transition: all .3s;
+        }
+        .mobile-menu {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(6,3,15,0.98); backdrop-filter: blur(20px);
+            z-index: 999; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2.5rem;
+        }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a {
+            color: var(--text); text-decoration: none;
+            font-family: 'Playfair Display', serif; font-size: 2rem;
+            transition: color .3s;
+        }
+        .mobile-menu a:hover { color: var(--gold); }
+        .mobile-close {
+            position: absolute; top: 1.5rem; right: 5%;
+            background: none; border: none; color: var(--text);
+            font-size: 2rem; cursor: pointer;
+        }
+
+        /* ───── HERO ───── */
+        #hero {
+            min-height: 100vh; display: flex; align-items: center;
+            position: relative; overflow: hidden;
+            padding: 9rem 5% 5rem;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 60% 70% at 20% 50%, rgba(123,111,240,.14) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 60% at 80% 50%, rgba(0,212,170,.07) 0%, transparent 60%),
+                radial-gradient(ellipse 80% 40% at 50% 0%,  rgba(201,164,53,.08) 0%, transparent 55%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(201,164,53,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,164,53,.03) 1px, transparent 1px);
+            background-size: 55px 55px;
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center; position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: var(--gold-dim); border: 1px solid var(--border);
+            border-radius: 50px; padding: .4rem 1.1rem;
+            font-size: .78rem; color: var(--gold); font-weight: 600;
+            margin-bottom: 1.5rem; letter-spacing: .05em;
+        }
+        .badge-dot {
+            width: 7px; height: 7px; background: var(--teal);
+            border-radius: 50%; animation: blink-dot 2s infinite;
+        }
+        @keyframes blink-dot {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: .4; transform: scale(.75); }
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+            line-height: 1.18; margin-bottom: 1.5rem;
+        }
+        .t-gold     { color: var(--gold); font-style: italic; }
+        .t-gradient {
+            background: linear-gradient(100deg, var(--teal), var(--purple));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            color: var(--muted); font-size: 1.05rem; line-height: 1.85;
+            margin-bottom: 2.5rem; max-width: 460px;
+        }
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--deep); padding: .9rem 2rem; border-radius: 50px;
+            font-weight: 700; font-size: .95rem; text-decoration: none;
+            border: none; cursor: pointer; transition: all .3s;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(201,164,53,.35);
+        }
+        .btn-outline {
+            background: transparent; color: var(--text); padding: .9rem 2rem;
+            border-radius: 50px; font-weight: 500; font-size: .95rem;
+            text-decoration: none; border: 1px solid rgba(255,255,255,.18);
+            cursor: pointer; transition: all .3s;
+            display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* hero visual */
+        .hero-visual { position: relative; }
+        .hero-card {
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 22px; padding: 1.75rem;
+            backdrop-filter: blur(24px);
+        }
+        .hero-card-hdr {
+            display: flex; align-items: center; gap: .75rem;
+            margin-bottom: 1.25rem;
+        }
+        .ai-avatar {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--purple), var(--teal));
+            border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; font-size: .85rem; font-weight: 700;
+        }
+        .ai-name  { font-size: .85rem; font-weight: 600; }
+        .ai-label { font-size: .72rem; color: var(--muted); }
+        .typing-box {
+            background: rgba(0,0,0,.3); border-radius: 14px;
+            padding: 1.25rem; min-height: 115px; margin-bottom: 1.1rem;
+        }
+        .typing-text {
+            color: #d4f0ea; font-size: .88rem; line-height: 1.75;
+            font-family: 'Playfair Display', serif;
+        }
+        .cursor {
+            display: inline-block; width: 2px; height: .9em;
+            background: var(--teal); margin-left: 2px;
+            vertical-align: text-bottom; animation: cur 1s step-end infinite;
+        }
+        @keyframes cur { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+        .tag-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+        .tag {
+            padding: .3rem .8rem; border-radius: 50px;
+            font-size: .72rem; font-weight: 600;
+        }
+        .tag-g { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--border); }
+        .tag-t { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,212,170,.2); }
+
+        .float-chip {
+            position: absolute;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.1);
+            backdrop-filter: blur(20px);
+            border-radius: 14px; padding: .8rem 1.15rem;
+            display: flex; align-items: center; gap: .75rem;
+        }
+        .float-chip.top { top: -1.5rem; left: -2rem; }
+        .float-chip.bot { bottom: -1.5rem; right: -.75rem; }
+        .chip-ico {
+            width: 32px; height: 32px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .95rem;
+        }
+        .ico-g { background: var(--gold-dim); }
+        .ico-t { background: var(--teal-dim); }
+        .chip-num  { font-weight: 700; font-size: .95rem; }
+        .chip-lbl  { font-size: .7rem; color: var(--muted); }
+
+        /* ───── STATS BAR ───── */
+        #stats {
+            padding: 3.5rem 5%;
+            background: rgba(255,255,255,.02);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 2rem; text-align: center;
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem; font-weight: 700; color: var(--gold);
+        }
+        .stat-lbl { color: var(--muted); font-size: .875rem; margin-top: .35rem; }
+
+        /* ───── SECTION COMMONS ───── */
+        section { padding: 6rem 5%; }
+
+        .sec-wrap { max-width: 1200px; margin: 0 auto; }
+
+        .sec-hdr { text-align: center; max-width: 620px; margin: 0 auto 4rem; }
+
+        .sec-label {
+            display: inline-flex; align-items: center; gap: .5rem;
+            color: var(--gold); font-size: .75rem; font-weight: 700;
+            letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .sec-label::before, .sec-label::after {
+            content: ''; display: block; width: 28px; height: 1px;
+            background: var(--gold); opacity: .7;
+        }
+        .sec-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.25;
+            margin-bottom: .9rem;
+        }
+        .sec-title .ac { color: var(--gold); font-style: italic; }
+        .sec-desc { color: var(--muted); font-size: .975rem; line-height: 1.85; }
+
+        /* ───── SERVICES ───── */
+        #services { background: var(--dark); }
+        .srv-grid {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+        }
+        .srv-card {
+            background: var(--card); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 22px; padding: 2rem; transition: all .3s; position: relative;
+            overflow: hidden;
+        }
+        .srv-card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0; transition: opacity .3s;
+        }
+        .srv-card:hover { border-color: var(--border); transform: translateY(-5px); box-shadow: 0 22px 60px rgba(0,0,0,.35); }
+        .srv-card:hover::after { opacity: 1; }
+        .srv-ico {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.45rem; margin-bottom: 1.25rem;
+        }
+        .srv-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.15rem;
+            margin-bottom: .75rem;
+        }
+        .srv-card p { color: var(--muted); font-size: .875rem; line-height: 1.75; margin-bottom: 1.25rem; }
+        .srv-list { list-style: none; }
+        .srv-list li {
+            color: var(--muted); font-size: .82rem; padding: .25rem 0;
+            display: flex; align-items: center; gap: .5rem;
+        }
+        .srv-list li::before { content: '✓'; color: var(--teal); font-weight: 700; }
+
+        /* ───── PROCESS ───── */
+        .proc-steps {
+            display: grid; grid-template-columns: repeat(4,1fr);
+            gap: 1.5rem; position: relative;
+        }
+        .proc-steps::before {
+            content: ''; position: absolute;
+            top: 1.55rem; left: calc(12.5% + 1rem); right: calc(12.5% + 1rem);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--teal), var(--gold), transparent);
+            opacity: .25;
+        }
+        .proc-step { text-align: center; }
+        .proc-num {
+            width: 50px; height: 50px; margin: 0 auto 1.25rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: .95rem; color: var(--deep); position: relative; z-index: 1;
+        }
+        .proc-step h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.1rem;
+            margin-bottom: .7rem;
+        }
+        .proc-step p { color: var(--muted); font-size: .86rem; line-height: 1.75; }
+
+        /* ───── WHY US ───── */
+        #why { background: var(--dark); }
+        .why-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 5rem; align-items: center;
+        }
+        .why-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 24px; padding: 2.5rem;
+        }
+        .why-card-title {
+            font-family: 'Playfair Display', serif; font-size: 1.35rem;
+            color: var(--gold); margin-bottom: 1.75rem;
+        }
+        .metric { display: flex; align-items: center; margin-bottom: 1.25rem; }
+        .metric:last-child { margin-bottom: 0; }
+        .m-label { color: var(--muted); font-size: .85rem; min-width: 130px; }
+        .m-track {
+            flex: 1; height: 6px; margin: 0 1rem;
+            background: rgba(255,255,255,.06); border-radius: 3px; overflow: hidden;
+        }
+        .m-bar {
+            height: 100%; border-radius: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--teal));
+            transition: width 1s ease;
+        }
+        .m-val { color: var(--gold); font-weight: 600; font-size: .85rem; min-width: 35px; text-align: right; }
+
+        .why-features { display: flex; flex-direction: column; gap: 1.75rem; }
+        .why-feat { display: flex; gap: 1rem; align-items: flex-start; }
+        .feat-ico {
+            width: 46px; height: 46px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; flex-shrink: 0;
+        }
+        .why-feat h4 {
+            font-family: 'Playfair Display', serif; font-size: 1.05rem;
+            margin-bottom: .4rem;
+        }
+        .why-feat p { color: var(--muted); font-size: .875rem; line-height: 1.75; }
+
+        /* ───── TESTIMONIALS ───── */
+        .test-grid {
+            display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+        }
+        .test-card {
+            background: var(--card); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 22px; padding: 2rem; transition: all .3s;
+        }
+        .test-card:hover { border-color: var(--border); transform: translateY(-4px); }
+        .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 1rem; }
+        .test-quote {
+            color: var(--muted); font-size: .89rem; line-height: 1.85;
+            font-style: italic; margin-bottom: 1.5rem;
+        }
+        .test-author { display: flex; align-items: center; gap: .75rem; }
+        .av {
+            width: 42px; height: 42px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.05rem; color: var(--deep);
+        }
+        .av-name { font-weight: 600; font-size: .88rem; }
+        .av-role { color: var(--muted); font-size: .78rem; }
+
+        /* ───── CTA ───── */
+        #cta {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(123,111,240,.12), rgba(0,212,170,.06));
+            border-top: 1px solid rgba(255,255,255,.04);
+            border-bottom: 1px solid rgba(255,255,255,.04);
+        }
+        .cta-inner { max-width: 580px; margin: 0 auto; }
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.9rem, 3vw, 2.75rem); margin-bottom: 1rem;
+        }
+        .cta-desc { color: var(--muted); font-size: 1rem; line-height: 1.85; margin-bottom: 2.5rem; }
+
+        /* ───── CONTACT ───── */
+        #contact { background: var(--dark); }
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1.6fr;
+            gap: 5rem; align-items: start;
+        }
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem;
+        }
+        .contact-info p { color: var(--muted); line-height: 1.85; margin-bottom: 2rem; }
+        .c-detail {
+            display: flex; align-items: center; gap: 1rem;
+            color: var(--muted); font-size: .9rem; margin-bottom: 1rem;
+        }
+        .c-ico {
+            width: 36px; height: 36px; background: var(--gold-dim);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .cform {
+            background: var(--card); border: 1px solid rgba(255,255,255,.06);
+            border-radius: 24px; padding: 2.5rem;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .form-grp { margin-bottom: 1rem; }
+        .form-grp label {
+            display: block; font-size: .82rem; font-weight: 500;
+            color: var(--muted); margin-bottom: .45rem;
+        }
+        .form-grp input,
+        .form-grp select,
+        .form-grp textarea {
+            width: 100%;
+            background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px; padding: .85rem 1rem; color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: .9rem;
+            transition: all .3s; outline: none; appearance: none;
+        }
+        .form-grp input:focus,
+        .form-grp select:focus,
+        .form-grp textarea:focus {
+            border-color: var(--gold); background: rgba(201,164,53,.05);
+        }
+        .form-grp select option { background: #130b2e; }
+        .form-grp textarea { resize: vertical; min-height: 130px; }
+
+        /* ───── FOOTER ───── */
+        footer { padding: 3rem 5%; border-top: 1px solid var(--border); }
+        .foot-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+        }
+        .foot-links { display: flex; gap: 2rem; list-style: none; }
+        .foot-links a {
+            color: var(--muted); text-decoration: none;
+            font-size: .85rem; transition: color .3s;
+        }
+        .foot-links a:hover { color: var(--gold); }
+        .foot-social { display: flex; gap: .75rem; }
+        .soc-btn {
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; color: var(--muted); text-decoration: none;
+            font-size: .85rem; transition: all .3s; font-weight: 700;
+        }
+        .soc-btn:hover { background: var(--gold-dim); border-color: var(--border); color: var(--gold); }
+        .foot-copy {
+            max-width: 1200px; margin: 1.5rem auto 0;
+            border-top: 1px solid rgba(255,255,255,.04);
+            padding-top: 1.5rem; text-align: center;
+            color: var(--muted); font-size: .8rem;
+        }
+
+        /* ───── SCROLL ANIMATION ───── */
+        .fade-up {
+            opacity: 0; transform: translateY(32px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .fade-up.vis { opacity: 1; transform: translateY(0); }
+
+        /* ───── RESPONSIVE ───── */
+        @media (max-width: 1024px) {
+            .hero-inner        { grid-template-columns: 1fr; }
+            .hero-visual       { display: none; }
+            .srv-grid          { grid-template-columns: repeat(2,1fr); }
+            .proc-steps        { grid-template-columns: repeat(2,1fr); }
+            .proc-steps::before{ display: none; }
+            .why-grid          { grid-template-columns: 1fr; gap: 3rem; }
+            .test-grid         { grid-template-columns: 1fr 1fr; }
+            .contact-grid      { grid-template-columns: 1fr; gap: 3rem; }
+            .stats-grid        { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links         { display: none; }
+            .hamburger         { display: flex; }
+            .srv-grid          { grid-template-columns: 1fr; }
+            .test-grid         { grid-template-columns: 1fr; }
+            .form-row          { grid-template-columns: 1fr; }
+            .foot-inner        { flex-direction: column; align-items: center; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .proc-steps        { grid-template-columns: 1fr; }
+            .stats-grid        { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="#hero" class="logo">
+        <div class="logo-icon">✦</div>
+        <div class="logo-text">Diwan ElReyasa<span>AI Copywriting</span></div>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mob-menu">
+    <button class="mobile-close" id="mob-close">✕</button>
+    <a href="#services"      onclick="closeMob()">Services</a>
+    <a href="#process"       onclick="closeMob()">Process</a>
+    <a href="#why"           onclick="closeMob()">Why Us</a>
+    <a href="#testimonials"  onclick="closeMob()">Reviews</a>
+    <a href="#contact"       onclick="closeMob()" class="btn-primary">Get Started →</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+        <div>
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI-Powered Copywriting Studio
+            </div>
+            <h1 class="hero-title">
+                Words That<br>
+                <span class="t-gold">Move Markets.</span><br>
+                Copy That <span class="t-gradient">Converts.</span>
+            </h1>
+            <p class="hero-desc">
+                Diwan ElReyasa blends cutting-edge AI with deep local market expertise to craft compelling copy that speaks directly to your audience — in Arabic, English, or both.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">Start Your Project →</a>
+                <a href="#services" class="btn-outline">View Services</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="float-chip top">
+                <div class="chip-ico ico-g">⚡</div>
+                <div>
+                    <div class="chip-num">3× Faster</div>
+                    <div class="chip-lbl">Delivery time</div>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-hdr">
+                    <div class="ai-avatar">✦</div>
+                    <div>
+                        <div class="ai-name">Diwan AI Writer</div>
+                        <div class="ai-label">Generating copy…</div>
+                    </div>
+                </div>
+                <div class="typing-box">
+                    <div class="typing-text" id="type-out"></div>
+                </div>
+                <div class="tag-row">
+                    <span class="tag tag-g">✦ Brand Voice</span>
+                    <span class="tag tag-t">Arabic ↔ English</span>
+                    <span class="tag tag-g">High Conversion</span>
+                </div>
+            </div>
+            <div class="float-chip bot">
+                <div class="chip-ico ico-t">📈</div>
+                <div>
+                    <div class="chip-num">+247%</div>
+                    <div class="chip-lbl">Avg. engagement lift</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats">
+    <div class="stats-grid">
+        <div class="fade-up">
+            <div class="stat-num">500+</div>
+            <div class="stat-lbl">Projects Delivered</div>
+        </div>
+        <div class="fade-up" style="transition-delay:.1s">
+            <div class="stat-num">98%</div>
+            <div class="stat-lbl">Client Satisfaction</div>
+        </div>
+        <div class="fade-up" style="transition-delay:.2s">
+            <div class="stat-num">48h</div>
+            <div class="stat-lbl">Average Turnaround</div>
+        </div>
+        <div class="fade-up" style="transition-delay:.3s">
+            <div class="stat-num">2</div>
+            <div class="stat-lbl">Languages Mastered</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+    <div class="sec-wrap">
+        <div class="sec-hdr fade-up">
+            <div class="sec-label">What We Offer</div>
+            <h2 class="sec-title">Copy for Every Channel, Every <span class="ac">Audience</span></h2>
+            <p class="sec-desc">From social media to search engines, we craft words that resonate with your local market and drive measurable results.</p>
+        </div>
+        <div class="srv-grid">
+            <div class="srv-card fade-up">
+                <div class="srv-ico" style="background:rgba(201,164,53,.12);">📱</div>
+                <h3>Social Media Content</h3>
+                <p>Scroll-stopping captions, hashtag strategies, and platform-specific content that builds community and drives engagement.</p>
+                <ul class="srv-list">
+                    <li>Instagram & TikTok captions</li>
+                    <li>Twitter / X threads</li>
+                    <li>LinkedIn thought leadership</li>
+                    <li>Bilingual content strategy</li>
+                </ul>
+            </div>
+            <div class="srv-card fade-up" style="transition-delay:.1s">
+                <div class="srv-ico" style="background:rgba(0,212,170,.1);">🌐</div>
+                <h3>Website Copywriting</h3>
+                <p>SEO-optimized web copy that converts visitors into customers — built with your brand voice and local search intent.</p>
+                <ul class="srv-list">
+                    <li>Homepage & landing pages</li>
+                    <li>About & product pages</li>
+                    <li>SEO meta descriptions</li>
+                    <li>Arabic & English versions</li>
+                </ul>
+            </div>
+            <div class="srv-card fade-up" style="transition-delay:.2s">
+                <div class="srv-ico" style="background:rgba(123,111,240,.12);">✉️</div>
+                <h3>Email Marketing</h3>
+                <p>High-open-rate sequences that nurture leads, re-engage customers, and turn subscribers into loyal buyers.</p>
+                <ul class="srv-list">
+                    <li>Welcome sequences</li>
+                    <li>Promotional campaigns</li>
+                    <li>Newsletter content</li>
+                    <li>Subject line optimization</li>
+                </ul>
+            </div>
+            <div class="srv-card fade-up" style="transition-delay:.3s">
+                <div class="srv-ico" style="background:rgba(255,100,100,.1);">📣</div>
+                <h3>Ad Copy & Campaigns</h3>
+                <p>Performance-driven ad copy for paid social and search that maximises ROAS and minimises wasted spend.</p>
+                <ul class="srv-list">
+                    <li>Facebook & Instagram ads</li>
+                    <li>Google Ads copy</li>
+                    <li>A/B test variants</li>
+                    <li>Arabic market targeting</li>
+                </ul>
+            </div>
+            <div class="srv-card fade-up" style="transition-delay:.4s">
+                <div class="srv-ico" style="background:rgba(201,164,53,.12);">🛍️</div>
+                <h3>Product Descriptions</h3>
+                <p>Persuasive e-commerce copy that highlights benefits, overcomes objections, and drives purchase decisions.</p>
+                <ul class="srv-list">
+                    <li>E-commerce listings</li>
+                    <li>Benefit-led descriptions</li>
+                    <li>SEO-optimized content</li>
+                    <li>Bulk product packages</li>
+                </ul>
+            </div>
+            <div class="srv-card fade-up" style="transition-delay:.5s">
+                <div class="srv-ico" style="background:rgba(0,212,170,.1);">🖊️</div>
+                <h3>Blog & SEO Content</h3>
+                <p>Authority-building long-form content that ranks on search engines and positions you as the local industry leader.</p>
+                <ul class="srv-list">
+                    <li>Long-form blog articles</li>
+                    <li>Keyword research included</li>
+                    <li>Local SEO content</li>
+                    <li>Content calendar planning</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+    <div class="sec-wrap">
+        <div class="sec-hdr fade-up">
+            <div class="sec-label">How It Works</div>
+            <h2 class="sec-title">From Brief to <span class="ac">Brilliant</span> — in 4 Steps</h2>
+            <p class="sec-desc">Our AI-enhanced workflow is fast, collaborative, and built entirely around your brand's unique voice.</p>
+        </div>
+        <div class="proc-steps">
+            <div class="proc-step fade-up">
+                <div class="proc-num">01</div>
+                <h3>Brief & Discovery</h3>
+                <p>You share your goals, audience, tone, and key messages. We ask the right questions to understand your brand deeply before writing a single word.</p>
+            </div>
+            <div class="proc-step fade-up" style="transition-delay:.15s">
+                <div class="proc-num">02</div>
+                <h3>AI-Powered Drafting</h3>
+                <p>Our AI tools generate multiple creative directions, which our expert copywriters refine and elevate — combining machine speed with human nuance.</p>
+            </div>
+            <div class="proc-step fade-up" style="transition-delay:.3s">
+                <div class="proc-num">03</div>
+                <h3>Review & Refine</h3>
+                <p>You review the draft and share feedback. We make unlimited revisions until the copy feels exactly right and truly represents your brand.</p>
+            </div>
+            <div class="proc-step fade-up" style="transition-delay:.45s">
+                <div class="proc-num">04</div>
+                <h3>Deliver & Launch</h3>
+                <p>You receive polished, ready-to-publish copy — formatted for your platform, optimised for your audience, and ready to perform from day one.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+    <div class="sec-wrap">
+        <div class="why-grid">
+            <!-- visual card -->
+            <div class="why-card fade-up">
+                <div class="why-card-title">Performance Metrics</div>
+                <div class="metric">
+                    <span class="m-label">Engagement Rate</span>
+                    <div class="m-track"><div class="m-bar" style="width:92%"></div></div>
+                    <span class="m-val">92%</span>
+                </div>
+                <div class="metric">
+                    <span class="m-label">Conversion Lift</span>
+                    <div class="m-track"><div class="m-bar" style="width:85%"></div></div>
+                    <span class="m-val">85%</span>
+                </div>
+                <div class="metric">
+                    <span class="m-label">Client Retention</span>
+                    <div class="m-track"><div class="m-bar" style="width:96%"></div></div>
+                    <span class="m-val">96%</span>
+                </div>
+                <div class="metric">
+                    <span class="m-label">On-Time Delivery</span>
+                    <div class="m-track"><div class="m-bar" style="width:100%"></div></div>
+                    <span class="m-val">100%</span>
+                </div>
+            </div>
+            <!-- features list -->
+            <div class="why-features fade-up" style="transition-delay:.2s">
+                <div>
+                    <div class="sec-label" style="justify-content:flex-start;">Why Choose Us</div>
+                    <h2 class="sec-title" style="text-align:left;">The Diwan <span class="ac">Difference</span></h2>
+                </div>
+                <div class="why-feat">
+                    <div class="feat-ico" style="background:rgba(201,164,53,.12);">⚡</div>
+                    <div>
+                        <h4>AI-Powered Speed</h4>
+                        <p>We combine artificial intelligence with human expertise to deliver high-quality copy 3× faster than traditional agencies — without sacrificing quality.</p>
+                    </div>
+                </div>
+                <div class="why-feat">
+                    <div class="feat-ico" style="background:rgba(0,212,170,.1);">🗺️</div>
+                    <div>
+                        <h4>Deep Local Expertise</h4>
+                        <p>We understand regional culture, market nuances, and buyer psychology. Our copy doesn't just translate — it resonates authentically with local audiences.</p>
+                    </div>
+                </div>
+                <div class="why-feat">
+                    <div class="feat-ico" style="background:rgba(123,111,240,.12);">🌐</div>
+                    <div>
+                        <h4>Bilingual Mastery</h4>
+                        <p>Fluent in Arabic and English, we craft copy that reads natively in both languages — locally adapted and culturally aware, not just translated.</p>
+                    </div>
+                </div>
+                <div class="why-feat">
+                    <div class="feat-ico" style="background:rgba(201,164,53,.12);">📊</div>
+                    <div>
+                        <h4>Results-Driven Approach</h4>
+                        <p>Every word is written with purpose. We track performance and optimise continuously so your copy gets sharper the longer we work together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section id="testimonials">
+    <div class="sec-wrap">
+        <div class="sec-hdr fade-up">
+            <div class="sec-label">Client Reviews</div>
+            <h2 class="sec-title">Trusted by Local <span class="ac">Businesses</span></h2>
+            <p class="sec-desc">Hear from the businesses we've helped grow with the power of compelling, culturally-aware copy.</p>
+        </div>
+        <div class="test-grid">
+            <div class="test-card fade-up">
+                <div class="stars">★★★★★</div>
+                <p class="test-quote">"Diwan ElReyasa transformed our social media completely. Their Arabic copy has an authenticity we could never achieve elsewhere. Our engagement tripled in the first month alone."</p>
+                <div class="test-author">
+                    <div class="av" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));">A</div>
+                    <div>
+                        <div class="av-name">Ahmed Al-Rashidi</div>
+                        <div class="av-role">CEO, Rashidi Retail Group</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card fade-up" style="transition-delay:.15s">
+                <div class="stars">★★★★★</div>
+                <p class="test-quote">"The website copy they wrote was a game-changer. It explained our services clearly in both languages and our inquiry rate jumped 180% within weeks. Worth every dirham."</p>
+                <div class="test-author">
+                    <div class="av" style="background:linear-gradient(135deg,var(--teal),var(--purple));">S</div>
+                    <div>
+                        <div class="av-name">Sara Khalil</div>
+                        <div class="av-role">Founder, Khalil Beauty Studio</div>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card fade-up" style="transition-delay:.3s">
+                <div class="stars">★★★★★</div>
+                <p class="test-quote">"Fast, professional, and incredibly creative. They understood our brand from day one and delivered copy that felt written by someone who truly knows our market. Highly recommend."</p>
+                <div class="test-author">
+                    <div class="av" style="background:linear-gradient(135deg,#e07040,var(--gold));">M</div>
+                    <div>
+                        <div class="av-name">Mohammed Al-Farsi</div>
+                        <div class="av-role">Marketing Director, Al-Farsi Properties</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+    <div class="cta-inner fade-up">
+        <div class="sec-label">Ready to Grow?</div>
+        <h2 class="cta-title">Let's Build Copy That <span class="t-gold">Works</span></h2>
+        <p class="cta-desc">Join hundreds of local businesses who've transformed their marketing with AI-powered copywriting from Diwan ElReyasa.</p>
+        <a href="#contact" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;margin:0 auto;">Start Your Project Today →</a>
+    </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+    <div class="sec-wrap">
+        <div class="contact-grid">
+            <div class="contact-info fade-up">
+                <div class="sec-label" style="justify-content:flex-start;">Get In Touch</div>
+                <h2>Let's Talk About Your <span class="t-gold">Project</span></h2>
+                <p>Ready to level up your brand voice? Fill out the form and we'll get back to you within 24 hours with a tailored proposal.</p>
+                <div class="c-detail"><div class="c-ico">📧</div> Diwan.elreyasa@gmail.com</div>
+                <div class="c-detail"><div class="c-ico">📱</div> +44 7424 721645</div>
+                <div class="c-detail"><div class="c-ico">🕐</div> Mon – Fri: 9 am – 5 pm GMT</div>
+            </div>
+            <div class="cform fade-up" style="transition-delay:.2s">
+                <div class="form-row">
+                    <div class="form-grp">
+                        <label>First Name</label>
+                        <input type="text" placeholder="Ahmed">
+                    </div>
+                    <div class="form-grp">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Al-Rashidi">
+                    </div>
+                </div>
+                <div class="form-grp">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="hello@yourcompany.com">
+                </div>
+                <div class="form-grp">
+                    <label>Service Needed</label>
+                    <select>
+                        <option value="">Select a service…</option>
+                        <option>Social Media Content</option>
+                        <option>Website Copywriting</option>
+                        <option>Email Marketing</option>
+                        <option>Ad Copy & Campaigns</option>
+                        <option>Product Descriptions</option>
+                        <option>Blog & SEO Content</option>
+                        <option>Full Retainer Package</option>
+                    </select>
+                </div>
+                <div class="form-grp">
+                    <label>Tell Us About Your Project</label>
+                    <textarea placeholder="Describe your brand, goals, and what you need…"></textarea>
+                </div>
+                <button class="btn-primary" style="width:100%;justify-content:center;font-size:.95rem;" onclick="handleSubmit(event)">Send My Brief →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+    <div class="foot-inner">
+        <a href="#hero" class="logo">
+            <div class="logo-icon">✦</div>
+            <div class="logo-text">Diwan ElReyasa<span>AI Copywriting</span></div>
+        </a>
+        <ul class="foot-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#why">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="foot-social">
+            <a href="#" class="soc-btn">in</a>
+            <a href="#" class="soc-btn">𝕏</a>
+            <a href="#" class="soc-btn">f</a>
+            <a href="#" class="soc-btn">ig</a>
+        </div>
+    </div>
+    <p class="foot-copy">© 2025 Diwan ElReyasa. All rights reserved. · Crafted with AI &amp; Human Creativity.</p>
+</footer>
+
+<script>
+    /* ── NAV SCROLL ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── MOBILE MENU ── */
+    const ham = document.getElementById('ham');
+    const mob = document.getElementById('mob-menu');
+    ham.addEventListener('click', () => mob.classList.add('open'));
+    document.getElementById('mob-close').addEventListener('click', () => mob.classList.remove('open'));
+    function closeMob() { mob.classList.remove('open'); }
+
+    /* ── TYPING ANIMATION ── */
+    const phrases = [
+        "Discover the taste of authenticity — crafted for those who appreciate the finest flavours of Arabia.",
+        "Transform your brand's story into words that move hearts and open wallets. That's the Diwan promise.",
+        "اكتشف الفرق الذي تصنعه الكلمات الصحيحة في بناء علامتك التجارية ورفع مبيعاتك.",
+        "Your local audience deserves copy written for them — not translated for them. Let's make it happen."
+    ];
+
+    let pi = 0, ci = 0, del = false;
+    const el = document.getElementById('type-out');
+
+    function type() {
+        const phrase = phrases[pi];
+        if (!del) {
+            el.innerHTML = phrase.substring(0, ci + 1) + '<span class="cursor"></span>';
+            ci++;
+            if (ci === phrase.length) { del = true; setTimeout(type, 2400); return; }
+        } else {
+            el.innerHTML = phrase.substring(0, ci - 1) + '<span class="cursor"></span>';
+            ci--;
+            if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
+        }
+        setTimeout(type, del ? 28 : 52);
+    }
+    type();
+
+    /* ── SCROLL FADE-IN ── */
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    /* ── SMOOTH SCROLL ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+
+    /* ── FORM SUBMIT ── */
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target;
+        btn.textContent = '✓ Message Sent!';
+        btn.style.background = 'linear-gradient(135deg,#00d4aa,#00b890)';
+        setTimeout(() => {
+            btn.textContent = 'Send My Brief →';
+            btn.style.background = '';
+        }, 3000);
+    }
+</script>
+</body>
+</html>
